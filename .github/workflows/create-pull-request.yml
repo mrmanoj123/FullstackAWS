@@ -1,0 +1,46 @@
+name: Create PR from dev_Updated to main
+
+on:
+  push:
+    branches:
+      - dev_Updated
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: dev-updated-to-main
+  cancel-in-progress: true
+
+jobs:
+  create-pull-request:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Wait for 1 minute
+      - name: Wait for 1 minute
+        run: sleep 60
+
+      # Step 2: Create Pull Request
+      - name: Create Pull Request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          EXISTING_PR=$(gh pr list \
+            --base main \
+            --head dev_Updated \
+            --state open \
+            --json url \
+            --jq '.[0].url')
+
+          if [ -n "$EXISTING_PR" ]; then
+            echo "An open PR already exists: $EXISTING_PR"
+          else
+            gh pr create \
+              --base main \
+              --head dev_Updated \
+              --title "Promote dev_Updated to main" \
+              --body "Automatically created after a push to dev_Updated and a 60-second delay. Please review the changes before merging."
+          fi
