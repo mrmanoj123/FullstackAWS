@@ -19,6 +19,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check AWS identity configuration
+        run: |
+          echo "AWS Region: ap-southeast-2"
+          echo "Role ARN: arn:aws:iam::270068815305:role/GitHubActions-FullstackAWS-Role"
+
       - name: Debug GitHub context
         run: |
           echo "Repository: $GITHUB_REPOSITORY"
