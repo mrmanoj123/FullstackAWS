@@ -1,0 +1,30 @@
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: deployment/docker/frontend.Dockerfile
+    container_name: fullstack-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - fullstack-network
+
+  backend:
+    build:
+      context: ./awsfullstack/server
+      dockerfile: ../../deployment/docker/backend.Dockerfile
+    container_name: fullstack-backend
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+    expose:
+      - "5000"
+    networks:
+      - fullstack-network
+
+networks:
+  fullstack-network:
+    driver: bridge
