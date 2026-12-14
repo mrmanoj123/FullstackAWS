@@ -18,9 +18,6 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # Step 1: Wait for 1 minute
-      - name: Wait for 1 minute
-        run: sleep 60
 
       # Step 2: Create Pull Request
       - name: Create Pull Request
