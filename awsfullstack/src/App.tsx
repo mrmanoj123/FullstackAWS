@@ -17,7 +17,7 @@ const App = () => {
   const makegetall = async () => {
     setgetall(true)
     setgetunique(false)
-    const callapi = await fetch('http://localhost:5000/api/all')
+    const callapi = await fetch('/api/all')
     const res = await callapi.json()
     console.log(employees)
     setemployee(res.data)
@@ -26,7 +26,7 @@ const App = () => {
   const makesingle = async () => {
     setgetunique(true)
     setgetall(false)
-    const callapi = await fetch('http://localhost:5000/api/all/2')
+    const callapi = await fetch('/api/all/2')
     const res = await callapi.json()
     setemployee(res.data)
   }
