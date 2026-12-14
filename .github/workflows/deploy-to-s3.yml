@@ -71,7 +71,14 @@ jobs:
       - name: Create deployment ZIP
         run: |
           zip -r deployment.zip awsfullstack deployment/docker docker-compose.yml buildspec.yml
+
       - name: Upload ZIP to S3
         run: |
           aws s3 cp deployment.zip \
             s3://fullstackaws-manoj-deployment-2026/releases/deployment.zip
+
+      - name: Start AWS CodeBuild
+        run: |
+          aws codebuild start-build \
+            --project-name FullstackAWS-Docker-Build \
+            --region ap-southeast-2
